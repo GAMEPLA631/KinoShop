@@ -1,244 +1,466 @@
 <!DOCTYPE html>
 <html lang="sk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Kino Shop – Objednaj si jedlo</title>
-<style>
-    body {
-        font-family: 'Arial', sans-serif;
-        background-color: #1c1c1c;
-        color: #fff;
-        margin: 0;
-        padding: 0;
-    }
-    header {
-        background-color: #111;
-        padding: 20px;
-        text-align: center;
-        border-bottom: 3px solid #ff6600;
-    }
-    header h1 {
-        margin: 0;
-        color: #ff6600;
-    }
-    .container {
-        max-width: 900px;
-        margin: 20px auto;
-        background-color: #222;
-        padding: 20px;
-        border-radius: 10px;
-    }
-    .banner img {
-        width: 100%;
-        height: auto;
-        border-radius: 10px;
-        margin-bottom: 20px;
-        box-shadow: 0 0 20px rgba(255,102,0,0.5);
-    }
-    .product {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 15px 0;
-        border-bottom: 1px solid #444;
-    }
-    .product img {
-        width: 120px;
-        height: 120px;
-        object-fit: cover;
-        border-radius: 8px;
-        margin-right: 15px;
-        box-shadow: 0 0 10px rgba(255,102,0,0.5);
-    }
-    .product-info {
-        flex: 1;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-    }
-    .product input[type="number"] {
-        width: 60px;
-        padding: 5px;
-        border-radius: 5px;
-        border: none;
-        text-align: center;
-    }
-    .total {
-        text-align: right;
-        font-size: 1.4em;
-        margin: 20px 0;
-        color: #ffcc00;
-    }
-    .payment {
-        margin-top: 20px;
-        background-color: #333;
-        padding: 15px;
-        border-radius: 8px;
-    }
-    .payment h3 {
-        margin-top: 0;
-        color: #ff6600;
-    }
-    .payment label {
-        display: block;
-        margin-bottom: 10px;
-    }
-    .payment input[type="text"], .payment input[type="number"], .payment input[type="password"] {
-        width: 100%;
-        padding: 8px;
-        margin: 5px 0 15px 0;
-        border-radius: 5px;
-        border: none;
-    }
-    button {
-        background-color: #ff6600;
-        color: #fff;
-        border: none;
-        padding: 12px 25px;
-        font-size: 1em;
-        cursor: pointer;
-        border-radius: 5px;
-        display: block;
-        margin: 20px auto;
-    }
-    button:hover {
-        background-color: #e65c00;
-    }
-    .confirmation {
-        display: none;
-        background-color: #28a745;
-        color: #fff;
-        padding: 15px;
-        border-radius: 5px;
-        margin-top: 20px;
-        text-align: center;
-    }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kino Pukance – Online Obchod</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #6a1b9a;
+            --secondary-color: #262626;
+            --text-color: #ffffff;
+            --background-color: #000000;
+            --card-background: #1a1a1a;
+            --shadow-light: rgba(255, 255, 255, 0.08);
+            --shadow-medium: rgba(255, 255, 255, 0.12);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 2rem 1rem;
+        }
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: var(--card-background);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px var(--shadow-light);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        .header h1 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 0 0 0.5rem 0;
+            letter-spacing: -1px;
+            animation: color-change 5s infinite alternate;
+        }
+        .header p {
+            font-size: clamp(1rem, 2vw, 1.2rem);
+            color: #bdbdbd;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        .product-card {
+            background: var(--secondary-color);
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 10px 25px var(--shadow-medium);
+        }
+        .product-card img {
+            width: 100%;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 1rem;
+        }
+        .product-card h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .product-card p {
+            color: #bdbdbd;
+            font-size: 0.9rem;
+            flex-grow: 1;
+        }
+        .product-card .price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-top: 1rem;
+            animation: color-change 5s infinite alternate;
+        }
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 1rem;
+        }
+        .quantity-control button {
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 35px;
+            height: 35px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s ease, background-color 0.2s ease;
+        }
+        .quantity-control button:hover {
+            transform: scale(1.1);
+            background-color: #7b1fa2;
+        }
+        .quantity-control input {
+            width: 50px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 0.5rem;
+            -moz-appearance: textfield;
+            font-size: 1.1rem;
+            transition: border-color 0.2s;
+            background-color: #333;
+            color: var(--text-color);
+        }
+        .quantity-control input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.2);
+        }
+        .order-section {
+            background: var(--secondary-color);
+            padding: 2.5rem;
+            border-radius: 15px;
+        }
+        .order-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #bdbdbd;
+        }
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem 1rem;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            box-sizing: border-box;
+            background-color: #333;
+            transition: border-color 0.2s, box-shadow 0.2s;
+            color: var(--text-color);
+        }
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(106, 27, 154, 0.2);
+        }
+        .total-price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 2rem;
+            color: var(--text-color);
+        }
+        .total-price span {
+            color: var(--primary-color);
+            animation: color-change 5s infinite alternate;
+        }
+        .submit-button {
+            width: 100%;
+            padding: 1.25rem;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.5rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.2s;
+            box-shadow: 0 5px 15px var(--shadow-medium);
+        }
+        .submit-button:hover {
+            background-color: #7b1fa2;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow-medium);
+        }
+        .message-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--card-background);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            z-index: 1000;
+            text-align: center;
+        }
+        .message-box h3 {
+            margin-top: 0;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+        .message-box p {
+            margin-bottom: 1.5rem;
+            color: #bdbdbd;
+        }
+        .message-box button {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        @keyframes color-change {
+            0% { color: #6a1b9a; }
+            50% { color: #ffeb3b; }
+            100% { color: #e91e63; }
+        }
+    </style>
 </head>
 <body>
 
-<header>
-    <h1>Kino Shop – Domáce jedlo a vstupenky</h1>
-</header>
+    <div class="container">
+        <div class="header">
+            <h1>Kino Pukance</h1>
+            <p>Váš online obchod s lístkami do kina a občerstvením</p>
+        </div>
 
-<div class="container">
-    <!-- Banner obrázok kina -->
-    <div class="banner">
-        <img src="https://deepai.org/gallery-item/af2cca32966a4f58a475fc672b570074/kino-66018c.jpg.html" alt="Kino obrázok">
-    </div>
+        <div class="product-grid">
+            <div class="product-card" data-product-id="tickets" data-price="6.00">
+                <img src="https://placehold.co/200x150/007bff/ffffff?text=Lístok" alt="Obrázok lístka do kina">
+                <h3>Lístok do kina (December)</h3>
+                <p>Užite si skvelý film v decembri!</p>
+                <div class="price">6,00 €</div>
+                <div class="quantity-control">
+                    <button class="decrease">-</button>
+                    <input type="number" value="0" min="0" data-product-id="tickets">
+                    <button class="increase">+</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-id="popcorn-salty" data-price="1.50">
+                <img src="https://placehold.co/200x150/d4af37/000000?text=Slané+Pukance" alt="Obrázok slaných pukancov">
+                <h3>Slané pukance</h3>
+                <p>Klasické chrumkavé, slané pukance.</p>
+                <div class="price">1,50 €</div>
+                <div class="quantity-control">
+                    <button class="decrease">-</button>
+                    <input type="number" value="0" min="0" data-product-id="popcorn-salty">
+                    <button class="increase">+</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-id="popcorn-sweet" data-price="1.50">
+                <img src="https://placehold.co/200x150/f4a460/000000?text=Sladké+Pukance" alt="Obrázok sladkých pukancov">
+                <h3>Sladké pukance</h3>
+                <p>Sladká verzia obľúbenej pochúťky.</p>
+                <div class="price">1,50 €</div>
+                <div class="quantity-control">
+                    <button class="decrease">-</button>
+                    <input type="number" value="0" min="0" data-product-id="popcorn-sweet">
+                    <button class="increase">+</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-id="popcorn-caramel" data-price="2.50">
+                <img src="https://placehold.co/200x150/8b4513/ffffff?text=Karamelové+Pukance" alt="Obrázok pukancov s karamelom">
+                <h3>Pukance s karamelom</h3>
+                <p>Pre milovníkov karamelu.</p>
+                <div class="price">2,50 €</div>
+                <div class="quantity-control">
+                    <button class="decrease">-</button>
+                    <input type="number" value="0" min="0" data-product-id="popcorn-caramel">
+                    <button class="increase">+</button>
+                </div>
+            </div>
+            <div class="product-card" data-product-id="kofola" data-price="2.50">
+                <img src="https://placehold.co/200x150/a9a9a9/000000?text=Kofola" alt="Obrázok Kofoly">
+                <h3>Kofola</h3>
+                <p>Chutná chladená Kofola (0,5 L).</p>
+                <div class="price">2,50 €</div>
+                <div class="quantity-control">
+                    <button class="decrease">-</button>
+                    <input type="number" value="0" min="0" data-product-id="kofola">
+                    <button class="increase">+</button>
+                </div>
+            </div>
+        </div>
 
-    <h2>Vyber si položky</h2>
+        <div class="order-section">
+            <h2>Vaša objednávka</h2>
+            <form id="orderForm">
+                <div class="form-group">
+                    <label for="paymentMethod">Spôsob platby</label>
+                    <select id="paymentMethod" name="paymentMethod">
+                        <option value="cash">Platba v hotovosti (pri prevzatí)</option>
+                        <option value="card">Kreditná / Debetná karta</option>
+                        <option value="paypal">PayPal</option>
+                        <option value="applePay">Apple Pay</option>
+                        <option value="googlePay">Google Pay</option>
+                        <option value="bankTransfer">Bankový prevod</option>
+                    </select>
+                </div>
+                
+                <div id="paymentDetails" class="payment-details-group">
+                    <div id="cardFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="cardNumber">Číslo karty</label>
+                            <input type="text" id="cardNumber" name="cardNumber" placeholder="XXXX XXXX XXXX XXXX">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardExpiry">Dátum expirácie</label>
+                            <input type="text" id="cardExpiry" name="cardExpiry" placeholder="MM/YY">
+                        </div>
+                        <div class="form-group">
+                            <label for="cardCvv">CVV</label>
+                            <input type="text" id="cardCvv" name="cardCvv" placeholder="XXX">
+                        </div>
+                    </div>
 
-    <!-- Produkt: vstupenka -->
-    <div class="product">
-        <img src="https://i.imgur.com/TuQJ6Zx.jpg" alt="Vstupenka">
-        <div class="product-info">
-            <span>Vstupenka do kina (Decembery)</span>
-            <span>6,00 €</span>
-            <input type="number" id="ticketQty" value="1" min="0">
+                    <div id="paypalFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="paypalEmail">E-mail adresa pre PayPal</label>
+                            <input type="text" id="paypalEmail" name="paypalEmail">
+                        </div>
+                    </div>
+                    
+                    <div id="bankTransferFields" style="display: none;">
+                        <div class="form-group">
+                            <label for="bankReference">Referencia platby</label>
+                            <input type="text" id="bankReference" name="bankReference">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="total-price">
+                    Celková cena: <span id="totalPrice">0,00 €</span>
+                </div>
+                
+                <button type="submit" class="submit-button">Odoslať objednávku</button>
+            </form>
         </div>
     </div>
 
-    <!-- Produkt: pukance -->
-    <div class="product">
-        <img src="https://i.imgur.com/1Q0h3Hm.jpg" alt="Pukance">
-        <div class="product-info">
-            <span>Pukance domáce</span>
-            <span>1,50 €</span>
-            <input type="number" id="popcornQty" value="0" min="0">
-        </div>
+    <div id="messageBox" class="message-box">
+        <h3>Objednávka odoslaná!</h3>
+        <p>Ďakujeme za vašu objednávku!</p>
+        <button onclick="document.getElementById('messageBox').style.display='none'">Zavrieť</button>
     </div>
 
-    <!-- Produkt: kofola -->
-    <div class="product">
-        <img src="https://i.imgur.com/6UqGxQ1.jpg" alt="Kofola">
-        <div class="product-info">
-            <span>Kofola</span>
-            <span>2,50 €</span>
-            <input type="number" id="kofolaQty" value="0" min="0">
-        </div>
-    </div>
+    <script>
+        // Definovanie cien produktov
+        const products = [
+            { id: 'tickets', price: 6.00 },
+            { id: 'popcorn-salty', price: 1.50 },
+            { id: 'popcorn-sweet', price: 1.50 },
+            { id: 'popcorn-caramel', price: 2.50 },
+            { id: 'kofola', price: 2.50 }
+        ];
 
-    <div class="total">
-        Celkom: <span id="totalPrice">6,00 €</span>
-    </div>
+        // Získanie elementov
+        const productInputs = document.querySelectorAll('.quantity-control input[type="number"]');
+        const increaseButtons = document.querySelectorAll('.quantity-control .increase');
+        const decreaseButtons = document.querySelectorAll('.quantity-control .decrease');
+        const totalPriceSpan = document.getElementById('totalPrice');
+        const paymentMethodSelect = document.getElementById('paymentMethod');
+        const cardFields = document.getElementById('cardFields');
+        const paypalFields = document.getElementById('paypalFields');
+        const bankTransferFields = document.getElementById('bankTransferFields');
+        const form = document.getElementById('orderForm');
 
-    <!-- Platobný systém -->
-    <div class="payment">
-        <h3>Vyber spôsob platby a zadaj údaje</h3>
+        // Funkcia na výpočet a aktualizáciu celkovej ceny
+        function updatePrice() {
+            let total = 0;
+            // Prechádzanie všetkých polí pre množstvo
+            productInputs.forEach(input => {
+                const productId = input.dataset.productId;
+                const product = products.find(p => p.id === productId);
+                // Kontrola, či produkt existuje a jeho cena
+                if (product) {
+                    // Prevod hodnoty na číslo a výpočet, ak je hodnota neplatná, použije sa 0
+                    const quantity = parseFloat(input.value) || 0;
+                    total += quantity * product.price;
+                }
+            });
+            // Zobrazenie celkovej ceny s dvoma desatinnými miestami
+            totalPriceSpan.textContent = total.toFixed(2).replace('.', ',') + ' €';
+        }
 
-        <label><input type="radio" name="payment" value="karta"> Kreditná / Debetná karta</label>
-        <div id="cardInfo" style="display:none;">
-            Číslo karty: <input type="text" placeholder="1234 5678 9012 3456"><br>
-            Expirácia: <input type="text" placeholder="MM/RR"><br>
-            CVV: <input type="password" placeholder="123">
-        </div>
+        // Funkcia na zobrazenie/skrytie polí pre platbu
+        function togglePaymentFields() {
+            const method = paymentMethodSelect.value;
+            cardFields.style.display = 'none';
+            paypalFields.style.display = 'none';
+            bankTransferFields.style.display = 'none';
 
-        <label><input type="radio" name="payment" value="paypal"> PayPal</label>
-        <div id="paypalInfo" style="display:none;">
-            Email: <input type="text" placeholder="email@paypal.com">
-        </div>
+            if (method === 'card') {
+                cardFields.style.display = 'block';
+            } else if (method === 'paypal') {
+                paypalFields.style.display = 'block';
+            } else if (method === 'bankTransfer') {
+                bankTransferFields.style.display = 'block';
+            }
+        }
 
-        <label><input type="radio" name="payment" value="googlepay"> Google Pay</label>
-        <div id="googlepayInfo" style="display:none;">
-            Telefónne číslo Google účtu: <input type="text" placeholder="+421 900 000 000">
-        </div>
+        // Pridanie poslucháčov udalostí pre tlačidlá + a -
+        increaseButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.previousElementSibling;
+                input.value = parseInt(input.value) + 1;
+                updatePrice();
+            });
+        });
 
-        <label><input type="radio" name="payment" value="applepay"> Apple Pay</label>
-        <div id="applepayInfo" style="display:none;">
-            Apple ID: <input type="text" placeholder="apple@example.com">
-        </div>
+        decreaseButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const input = button.nextElementSibling;
+                if (parseInt(input.value) > 0) {
+                    input.value = parseInt(input.value) - 1;
+                    updatePrice();
+                }
+            });
+        });
 
-        <label><input type="radio" name="payment" value="hotovost"> Hotovosť</label>
-        <div id="cashInfo" style="display:none;">
-            Zaplatíte pri prevzatí objednávky.
-        </div>
-    </div>
+        // Pridanie poslucháča udalosti pre zmenu hodnoty v poli (napr. pri ručnom zadávaní)
+        productInputs.forEach(input => {
+            input.addEventListener('input', updatePrice);
+        });
 
-    <button onclick="checkout()">Zaplať / Objednaj</button>
+        // Pridanie poslucháča udalosti pre zmenu spôsobu platby
+        paymentMethodSelect.addEventListener('change', togglePaymentFields);
 
-    <div class="confirmation" id="confirmation"></div>
-</div>
-
-<script>
-function updateTotal() {
-    const ticket = parseFloat(document.getElementById('ticketQty').value) || 0;
-    const popcorn = parseFloat(document.getElementById('popcornQty').value) || 0;
-    const kofola = parseFloat(document.getElementById('kofolaQty').value) || 0;
-
-    const total = (ticket * 6.00) + (popcorn * 1.50) + (kofola * 2.50);
-    document.getElementById('totalPrice').textContent = total.toFixed(2) + " €";
-}
-
-document.getElementById('ticketQty').addEventListener('input', updateTotal);
-document.getElementById('popcornQty').addEventListener('input', updateTotal);
-document.getElementById('kofolaQty').addEventListener('input', updateTotal);
-
-const paymentRadios = document.querySelectorAll('input[name="payment"]');
-paymentRadios.forEach(radio => {
-    radio.addEventListener('change', () => {
-        document.querySelectorAll('#cardInfo, #paypalInfo, #googlepayInfo, #applepayInfo, #cashInfo').forEach(div => div.style.display='none');
-        if(radio.value === 'karta') document.getElementById('cardInfo').style.display='block';
-        if(radio.value === 'paypal') document.getElementById('paypalInfo').style.display='block';
-        if(radio.value === 'googlepay') document.getElementById('googlepayInfo').style.display='block';
-        if(radio.value === 'applepay') document.getElementById('applepayInfo').style.display='block';
-        if(radio.value === 'hotovost') document.getElementById('cashInfo').style.display='block';
-    });
-});
-
-function checkout() {
-    const paymentMethod = document.querySelector('input[name="payment"]:checked');
-    if (!paymentMethod) {
-        alert("Prosím, vyberte spôsob platby.");
-        return;
-    }
-
-    const confirmation = document.getElementById('confirmation');
-    confirmation.style.display = "block";
-    confirmation.textContent = `Objednávka úspešne odoslaná! Vybrali ste platbu: ${paymentMethod.value}. Celkom: ${document.getElementById('totalPrice').textContent}`;
-}
-</script>
-
+        // Poslucháč udalosti pre odoslanie formulára
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            document.getElementById('messageBox').style.display = 'block';
+        });
+        
+        // Počiatočné nastavenie pri načítaní stránky
+        updatePrice();
+        togglePaymentFields();
+    </script>
 </body>
 </html>
+
+
